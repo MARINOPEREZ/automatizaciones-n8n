@@ -1,0 +1,12 @@
+sha256 (finales de línea normalizados a LF) de lo que decide el torneo, fijado antes de los chats.
+Comprobar: python pruebas/huellas.py --revisar
+
+749555aba38ce1de129f10f808772a0dcabc872c03f84eb1addc19ad55a9e66c  torneo/ENCARGO.md
+79411e1d5c750d84b31e956ad4f3a1ef1f359c77da12d6bfa73d806656f2d990  torneo/REGLAS.md
+cd6e44bf33f9a1c7d0b44d4b3f5e2a8a00076faa47b703d8eeec09ee9620ccc8  pruebas/casos.json
+749b757f1f8f2291354880b7908f35c960e84f7164f5350f809324802b2fd59d  pruebas/calificar.py
+2f7e9c578cb775e9bfcbf27884d9149c2336b486d3eae3ed9d5cc0c85338121f  pruebas/torneo.py
+c548f881012b5f458891974750af3afe6bf1e636c3ff27bc966ddd39e3f3dba6  db/esquema.sql
+0e1fd158feb4c9e58558fd2d85781f0044871bb41fbb4456c8f6ce2ac4b3af18  docker-compose.yml
+d20727cd2bba16717337f17b6d7c859c845763aca4197115ecf5f5baffa7e261  torneo/referencias/becario.json
+c9b17acdd3503d7db99ecd969c7e3f00e2ecce107fc62e46a181f2aa0d0ef1b2  flujo/crm-leads.json  (Referencia MenteXYZ: se publica después de los chats)

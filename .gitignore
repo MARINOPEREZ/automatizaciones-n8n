@@ -1,0 +1,11 @@
+# Secretos y archivos temporales del calificador
+.env
+**/.env
+crm-leads/intercambio/
+**/credenciales*.json
+__pycache__/
+*.pyc
+# Grabaciones y renders del video (no van al repositorio)
+*.mp4
+*.webm
+*.wav
