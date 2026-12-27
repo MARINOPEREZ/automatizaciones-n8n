@@ -1,0 +1,382 @@
+{
+  "name": "Formulario Contacto - Leads CRM",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "leads",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-leads",
+      "name": "Webhook Leads",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 340],
+      "webhookId": "leads-contact-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawInput = $input.first().json || {};\nconst body = (rawInput.body && typeof rawInput.body === 'object' && !Array.isArray(rawInput.body))\n  ? rawInput.body\n  : rawInput;\n\nconst rawJson = body;\n\nconst toStr = (v) => (v === null || v === undefined) ? '' : String(v);\n\nconst website = toStr(body.website).trim();\nconst isSpam = website.length > 0;\n\nconst nombre = toStr(body.nombre).trim();\nconst email = toStr(body.email).trim().toLowerCase();\n\nconst mensaje = (body.mensaje === undefined) ? null : body.mensaje;\nconst origen = (body.origen === undefined) ? null : body.origen;\n\nlet telefonoNormalizado = null;\nlet telefonoInvalido = false;\n\nconst rawTel = body.telefono;\nif (rawTel !== undefined && rawTel !== null && toStr(rawTel).trim() !== '') {\n  const cleaned = toStr(rawTel).replace(/[\\s\\-().]/g, '');\n  if (/^\\+[0-9]{8,15}$/.test(cleaned)) {\n    telefonoNormalizado = cleaned;\n  } else if (/^3[0-9]{9}$/.test(cleaned)) {\n    telefonoNormalizado = '+57' + cleaned;\n  } else if (/^57[0-9]{10}$/.test(cleaned)) {\n    telefonoNormalizado = '+' + cleaned;\n  } else {\n    telefonoInvalido = true;\n  }\n}\n\nconst errores = [];\nif (nombre.length < 2) {\n  errores.push('nombre_invalido: debe tener al menos 2 caracteres');\n}\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {\n  errores.push('email_invalido: formato esperado texto@texto.texto sin espacios');\n}\nif (telefonoInvalido) {\n  errores.push('telefono_invalido: formato no reconocido');\n}\n\nconst motivo = errores.join('; ');\n\nreturn [\n  {\n    json: {\n      isSpam,\n      isValid: errores.length === 0,\n      errores,\n      motivo,\n      rawJson,\n      lead: {\n        nombre,\n        email,\n        telefono: telefonoNormalizado,\n        mensaje,\n        origen\n      }\n    }\n  }\n];"
+      },
+      "id": "code-validar",
+      "name": "Validar y Normalizar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 340]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-spam",
+              "leftValue": "={{ $json.isSpam }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-spam",
+      "name": "Es Spam",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [660, 340]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { estado: 'recibido' } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "respond-spam",
+      "name": "Responder Spam",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [900, 160]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-valido",
+              "leftValue": "={{ $json.isValid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-valido",
+      "name": "Es Valido",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [900, 440]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO rechazados (motivo, datos) VALUES ($1, $2::jsonb) RETURNING id;",
+        "options": {
+          "queryReplacement": "={{ [$json.motivo, JSON.stringify($json.rawJson)] }}"
+        }
+      },
+      "id": "pg-rechazado",
+      "name": "Guardar Rechazado",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [1140, 560],
+      "credentials": {
+        "postgres": {
+          "name": "Postgres CRM"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { estado: 'invalido', errores: $('Validar y Normalizar').item.json.errores } }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "respond-invalido",
+      "name": "Responder Invalido 400",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1380, 560]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH ins AS (\n  INSERT INTO leads (nombre, email, telefono, mensaje, origen)\n  VALUES (\n    $1,\n    $2,\n    NULLIF($3, '')::text,\n    CASE WHEN $4::boolean THEN NULL ELSE $5 END,\n    CASE WHEN $6::boolean THEN NULL ELSE $7 END\n  )\n  ON CONFLICT DO NOTHING\n  RETURNING id, nombre, email, telefono, mensaje, origen\n),\nexisting AS (\n  SELECT id, nombre, email, telefono, mensaje, origen\n  FROM leads\n  WHERE lower(email) = lower($2)\n     OR ($3 <> '' AND telefono = $3)\n  LIMIT 1\n)\nSELECT\n  CASE WHEN EXISTS (SELECT 1 FROM ins) THEN 'creado' ELSE 'duplicado' END AS resultado,\n  COALESCE((SELECT id FROM ins), (SELECT id FROM existing)) AS id,\n  COALESCE((SELECT nombre FROM ins), (SELECT nombre FROM existing)) AS nombre,\n  COALESCE((SELECT email FROM ins), (SELECT email FROM existing)) AS email,\n  COALESCE((SELECT telefono FROM ins), (SELECT telefono FROM existing)) AS telefono,\n  COALESCE((SELECT mensaje FROM ins), (SELECT mensaje FROM existing)) AS mensaje,\n  COALESCE((SELECT origen FROM ins), (SELECT origen FROM existing)) AS origen;",
+        "options": {
+          "queryReplacement": "={{ [\n  $json.lead.nombre,\n  $json.lead.email,\n  $json.lead.telefono ?? '',\n  $json.lead.mensaje === null || $json.lead.mensaje === undefined,\n  $json.lead.mensaje === null || $json.lead.mensaje === undefined ? '' : (typeof $json.lead.mensaje === 'string' ? $json.lead.mensaje : JSON.stringify($json.lead.mensaje)),\n  $json.lead.origen === null || $json.lead.origen === undefined,\n  $json.lead.origen === null || $json.lead.origen === undefined ? '' : (typeof $json.lead.origen === 'string' ? $json.lead.origen : JSON.stringify($json.lead.origen))\n] }}"
+        }
+      },
+      "id": "pg-upsert-lead",
+      "name": "Insertar Lead Idempotente",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [1140, 320],
+      "credentials": {
+        "postgres": {
+          "name": "Postgres CRM"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-creado",
+              "leftValue": "={{ $json.resultado }}",
+              "rightValue": "creado",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-creado",
+      "name": "Es Nuevo Lead",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1380, 320]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { estado: 'duplicado' } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "respond-duplicado",
+      "name": "Responder Duplicado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1620, 460]
+    },
+    {
+      "parameters": {
+        "fromEmail": "crm@cliente.test",
+        "toEmail": "ventas@cliente.test",
+        "subject": "=Nuevo lead: {{ $json.nombre }}",
+        "emailFormat": "text",
+        "text": "=Nuevo lead recibido:\n\nNombre: {{ $json.nombre }}\nEmail: {{ $json.email }}\nTelefono: {{ $json.telefono ?? '' }}\nMensaje: {{ $json.mensaje ?? '' }}\nOrigen: {{ $json.origen ?? '' }}",
+        "options": {}
+      },
+      "id": "smtp-aviso",
+      "name": "Enviar Aviso Ventas",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1620, 220],
+      "credentials": {
+        "smtp": {
+          "name": "SMTP Ventas"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { estado: 'creado', id: $('Insertar Lead Idempotente').item.json.id } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "respond-creado",
+      "name": "Responder Creado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [2080, 220]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO avisos_fallidos (lead_id, error) VALUES ($1, $2) RETURNING id;",
+        "options": {
+          "queryReplacement": "={{ [\n  $('Insertar Lead Idempotente').item.json.id,\n  $json.error || $json.message || JSON.stringify($json)\n] }}"
+        }
+      },
+      "id": "pg-aviso-fallido",
+      "name": "Registrar Aviso Fallido",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [1860, 360],
+      "credentials": {
+        "postgres": {
+          "name": "Postgres CRM"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Leads": {
+      "main": [
+        [
+          {
+            "node": "Validar y Normalizar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar y Normalizar": {
+      "main": [
+        [
+          {
+            "node": "Es Spam",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Es Spam": {
+      "main": [
+        [
+          {
+            "node": "Responder Spam",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Es Valido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Es Valido": {
+      "main": [
+        [
+          {
+            "node": "Insertar Lead Idempotente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Guardar Rechazado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar Rechazado": {
+      "main": [
+        [
+          {
+            "node": "Responder Invalido 400",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insertar Lead Idempotente": {
+      "main": [
+        [
+          {
+            "node": "Es Nuevo Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Es Nuevo Lead": {
+      "main": [
+        [
+          {
+            "node": "Enviar Aviso Ventas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder Duplicado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar Aviso Ventas": {
+      "main": [
+        [
+          {
+            "node": "Responder Creado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar Aviso Fallido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar Aviso Fallido": {
+      "main": [
+        [
+          {
+            "node": "Responder Creado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

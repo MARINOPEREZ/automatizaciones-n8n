@@ -1,0 +1,557 @@
+{
+  "name": "Flujo Leads CRM",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "leads",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "2",
+      "name": "Procesar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst item = items[0];\nconst data = item.json.body;\n\n// Spam check\nconst website = data.website || '';\nif (website.trim().length > 0) {\n  return [{ json: { spam: true } }];\n}\n\n// Limpieza\nconst nombre = (data.nombre || '').trim();\nconst email = (data.email || '').trim().toLowerCase();\nconst mensaje = data.mensaje || null;\nconst origen = data.origen || null;\n\n// Validación de teléfono\nlet telefono = data.telefono;\nlet telefonoInvalido = false;\n\nif (telefono === null || telefono === undefined || telefono === '') {\n  telefono = null;\n} else {\n  telefono = String(telefono).replace(/[\\s\\-\\.\\(\\)]/g, '');\n  \n  if (/^\\+\\d{8,15}$/.test(telefono)) {\n    // OK\n  } else if (/^3\\d{9}$/.test(telefono)) {\n    telefono = '+57' + telefono;\n  } else if (/^57\\d{10}$/.test(telefono)) {\n    telefono = '+' + telefono;\n  } else {\n    telefonoInvalido = true;\n  }\n}\n\n// Validación de campos\nconst errores = [];\nif (nombre.length < 2) {\n  errores.push('Nombre inválido');\n}\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {\n  errores.push('Email inválido');\n}\nif (telefonoInvalido) {\n  errores.push('Teléfono inválido');\n}\n\nreturn [{\n  json: {\n    spam: false,\n    nombre,\n    email,\n    telefono,\n    mensaje,\n    origen,\n    errores,\n    datosOriginales: data\n  }\n}];"
+      }
+    },
+    {
+      "id": "3",
+      "name": "IF Spam",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        400,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.spam }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "4",
+      "name": "Respond Spam",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        600,
+        -100
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ estado: 'recibido' }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "5",
+      "name": "IF Errores",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        600,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.errores.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "6",
+      "name": "Postgres Rechazados",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2,
+      "position": [
+        800,
+        200
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO rechazados (motivo, datos) VALUES ($1, $2)",
+        "options": {
+          "queryReplacement": "={{ [ $json.errores.join(', '), JSON.stringify($json.datosOriginales) ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "name": "Postgres CRM"
+        }
+      }
+    },
+    {
+      "id": "6.5",
+      "name": "Combinar Rechazados",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst errores = $('IF Errores').item.json.errores;\nreturn [{ json: { errores } }];"
+      }
+    },
+    {
+      "id": "7",
+      "name": "Respond Invalido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ estado: 'invalido', errores: $json.errores }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "8",
+      "name": "Postgres Duplicado",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2,
+      "position": [
+        800,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id FROM leads WHERE email = $1 OR ($2 IS NOT NULL AND telefono = $2)",
+        "options": {
+          "queryReplacement": "={{ [ $json.email, $json.telefono ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "name": "Postgres CRM"
+        }
+      }
+    },
+    {
+      "id": "9",
+      "name": "Code Duplicado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst esDuplicado = items.length > 0;\nreturn [{ json: { esDuplicado } }];"
+      }
+    },
+    {
+      "id": "10",
+      "name": "IF Duplicado",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.esDuplicado }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "11",
+      "name": "Respond Duplicado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        1400,
+        -100
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ estado: 'duplicado' }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "12",
+      "name": "Postgres Insert",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        100
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO leads (nombre, email, telefono, mensaje, origen) VALUES ($1, $2, $3, $4, $5) RETURNING id",
+        "options": {
+          "queryReplacement": "={{ [ $('Procesar').item.json.nombre, $('Procesar').item.json.email, $('Procesar').item.json.telefono, $('Procesar').item.json.mensaje, $('Procesar').item.json.origen ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "name": "Postgres CRM"
+        }
+      }
+    },
+    {
+      "id": "13",
+      "name": "Combinar Insert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        100
+      ],
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst item = items[0];\nconst leadId = item.json.id;\nconst leadData = $('Procesar').item.json;\nreturn [{ json: { ...leadData, leadId } }];"
+      }
+    },
+    {
+      "id": "14",
+      "name": "Send Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [
+        1800,
+        100
+      ],
+      "parameters": {
+        "fromEmail": "crm@cliente.test",
+        "toEmail": "ventas@cliente.test",
+        "subject": "=Nuevo lead: {{ $json.nombre }}",
+        "emailType": "text",
+        "message": "=Nombre: {{ $json.nombre }}\nEmail: {{ $json.email }}\nTeléfono: {{ $json.telefono || 'N/A' }}\nMensaje: {{ $json.mensaje || 'N/A' }}\nOrigen: {{ $json.origen || 'N/A' }}"
+      },
+      "credentials": {
+        "smtp": {
+          "name": "SMTP Ventas"
+        }
+      },
+      "continueOnFail": true
+    },
+    {
+      "id": "15",
+      "name": "Code Email Falló",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2000,
+        100
+      ],
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst item = items[0];\nconst emailFalló = item.error !== undefined;\nconst leadId = item.json.leadId;\nconst errorMsg = item.error ? item.error.message : null;\nreturn [{ json: { emailFalló, leadId, errorMsg, ...item.json } }];"
+      }
+    },
+    {
+      "id": "16",
+      "name": "IF Email Falló",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.emailFalló }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "17",
+      "name": "Postgres Avisos",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2,
+      "position": [
+        2400,
+        200
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO avisos_fallidos (lead_id, error) VALUES ($1, $2)",
+        "options": {
+          "queryReplacement": "={{ [ $json.leadId, $json.errorMsg ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "name": "Postgres CRM"
+        }
+      }
+    },
+    {
+      "id": "18",
+      "name": "Respond Creado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        2600,
+        100
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ estado: 'creado', id: $json.leadId }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Procesar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Procesar": {
+      "main": [
+        [
+          {
+            "node": "IF Spam",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Spam": {
+      "main": [
+        [
+          {
+            "node": "Respond Spam",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IF Errores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Errores": {
+      "main": [
+        [
+          {
+            "node": "Postgres Rechazados",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Postgres Duplicado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Rechazados": {
+      "main": [
+        [
+          {
+            "node": "Combinar Rechazados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combinar Rechazados": {
+      "main": [
+        [
+          {
+            "node": "Respond Invalido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Duplicado": {
+      "main": [
+        [
+          {
+            "node": "Code Duplicado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code Duplicado": {
+      "main": [
+        [
+          {
+            "node": "IF Duplicado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Duplicado": {
+      "main": [
+        [
+          {
+            "node": "Respond Duplicado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Postgres Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Insert": {
+      "main": [
+        [
+          {
+            "node": "Combinar Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combinar Insert": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email": {
+      "main": [
+        [
+          {
+            "node": "Code Email Falló",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code Email Falló": {
+      "main": [
+        [
+          {
+            "node": "IF Email Falló",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Email Falló": {
+      "main": [
+        [
+          {
+            "node": "Postgres Avisos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Creado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Avisos": {
+      "main": [
+        [
+          {
+            "node": "Respond Creado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {}
+}

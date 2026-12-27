@@ -1,0 +1,421 @@
+{
+  "name": "CRM - Formulario de contacto",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "leads",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b8d91c01-0001-4000-8000-000000000001",
+      "name": "Webhook Leads",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [240, 300],
+      "webhookId": "crm-contacto-leads"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.body ?? {}; const data = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}; const text = v => typeof v === 'string' ? v : ''; const website = text(data.website); if (website.trim().length > 0) return [{json:{spam:true}}]; const nombre = text(data.nombre).trim(); const email = text(data.email).trim().toLowerCase(); const errores = []; let telefono = null; if (data.telefono !== undefined && data.telefono !== null && data.telefono !== '') { if (typeof data.telefono !== 'string') { errores.push('telefono invalido'); } else { const t = data.telefono.replace(/[\\s().-]/g,''); if (t === '') telefono = null; else if (/^\\+[0-9]{8,15}$/.test(t)) telefono = t; else if (/^3[0-9]{9}$/.test(t)) telefono = '+57' + t; else if (/^57[0-9]{10}$/.test(t)) telefono = '+' + t; else errores.push('telefono invalido'); } } if (nombre.length < 2) errores.unshift('nombre invalido'); if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@.]+$/.test(email)) errores.push('email invalido'); return [{json:{spam:false,valido:errores.length===0,errores,nombre,email,telefono,mensaje:data.mensaje === undefined ? null : data.mensaje,origen:data.origen === undefined ? null : data.origen,datos:data}}];"
+      },
+      "id": "b8d91c01-0002-4000-8000-000000000002",
+      "name": "Limpiar y validar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "spam-condition",
+              "leftValue": "={{ $json.spam }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b8d91c01-0003-4000-8000-000000000003",
+      "name": "Es spam",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"estado\":\"recibido\"}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "b8d91c01-0004-4000-8000-000000000004",
+      "name": "Responder spam",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [920, 100]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "valid-condition",
+              "leftValue": "={{ $json.valido }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b8d91c01-0005-4000-8000-000000000005",
+      "name": "Datos validos",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [920, 400]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO rechazados (motivo, datos) VALUES ($1, $2::jsonb) RETURNING id;",
+        "options": {
+          "queryReplacement": "={{ [ $json.errores.join(', '), JSON.stringify($json.datos) ] }}"
+        }
+      },
+      "id": "b8d91c01-0006-4000-8000-000000000006",
+      "name": "Guardar rechazado",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [1160, 580],
+      "credentials": {
+        "postgres": {
+          "name": "Postgres CRM"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({estado:'invalido',errores:$('Limpiar y validar').first().json.errores}) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "b8d91c01-0007-4000-8000-000000000007",
+      "name": "Responder invalido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [1400, 580]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH nuevo AS (INSERT INTO leads (nombre,email,telefono,mensaje,origen) SELECT $1::text,$2::text,$3::text,$4::text,$5::text WHERE NOT EXISTS (SELECT 1 FROM leads WHERE email=$2::text OR ($3::text IS NOT NULL AND telefono=$3::text)) ON CONFLICT DO NOTHING RETURNING id) SELECT id, 'creado'::text AS estado FROM nuevo UNION ALL SELECT NULL::integer AS id, 'duplicado'::text AS estado WHERE NOT EXISTS (SELECT 1 FROM nuevo);",
+        "options": {
+          "queryReplacement": "={{ [ $json.nombre, $json.email, $json.telefono, $json.mensaje, $json.origen ] }}"
+        }
+      },
+      "id": "b8d91c01-0008-4000-8000-000000000008",
+      "name": "Insertar lead atomico",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [1160, 300],
+      "credentials": {
+        "postgres": {
+          "name": "Postgres CRM"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "created-condition",
+              "leftValue": "={{ $json.estado }}",
+              "rightValue": "creado",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b8d91c01-0009-4000-8000-000000000009",
+      "name": "Lead creado",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1400, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"estado\":\"duplicado\"}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "b8d91c01-0010-4000-8000-000000000010",
+      "name": "Responder duplicado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [1640, 480]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({estado:'creado',id:$json.id}) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "b8d91c01-0011-4000-8000-000000000011",
+      "name": "Responder creado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [1640, 200]
+    },
+    {
+      "parameters": {
+        "fromEmail": "crm@cliente.test",
+        "toEmail": "ventas@cliente.test",
+        "subject": "={{ 'Nuevo lead: ' + $('Limpiar y validar').first().json.nombre }}",
+        "emailFormat": "text",
+        "text": "={{ 'Nombre: ' + $('Limpiar y validar').first().json.nombre + '\\nEmail: ' + $('Limpiar y validar').first().json.email + '\\nTeléfono: ' + ($('Limpiar y validar').first().json.telefono ?? '') + '\\nMensaje: ' + ($('Limpiar y validar').first().json.mensaje ?? '') + '\\nOrigen: ' + ($('Limpiar y validar').first().json.origen ?? '') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b8d91c01-0012-4000-8000-000000000012",
+      "name": "Avisar ventas",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.2,
+      "position": [1880, 200],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "smtp": {
+          "name": "SMTP Ventas"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "mail-error-condition",
+              "leftValue": "={{ $json.error !== undefined && $json.error !== null }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b8d91c01-0013-4000-8000-000000000013",
+      "name": "Fallo SMTP",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [2100, 200]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO avisos_fallidos (lead_id,error) VALUES ($1::integer,$2::text) RETURNING id;",
+        "options": {
+          "queryReplacement": "={{ [ $('Insertar lead atomico').first().json.id, typeof $json.error === 'string' ? $json.error : JSON.stringify($json.error) ] }}"
+        }
+      },
+      "id": "b8d91c01-0014-4000-8000-000000000014",
+      "name": "Registrar fallo aviso",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [2340, 120],
+      "credentials": {
+        "postgres": {
+          "name": "Postgres CRM"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Leads": {
+      "main": [
+        [
+          {
+            "node": "Limpiar y validar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limpiar y validar": {
+      "main": [
+        [
+          {
+            "node": "Es spam",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Es spam": {
+      "main": [
+        [
+          {
+            "node": "Responder spam",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Datos validos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datos validos": {
+      "main": [
+        [
+          {
+            "node": "Insertar lead atomico",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Guardar rechazado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar rechazado": {
+      "main": [
+        [
+          {
+            "node": "Responder invalido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insertar lead atomico": {
+      "main": [
+        [
+          {
+            "node": "Lead creado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead creado": {
+      "main": [
+        [
+          {
+            "node": "Responder creado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder duplicado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder creado": {
+      "main": [
+        [
+          {
+            "node": "Avisar ventas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar ventas": {
+      "main": [
+        [
+          {
+            "node": "Fallo SMTP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fallo SMTP": {
+      "main": [
+        [
+          {
+            "node": "Registrar fallo aviso",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {},
+  "tags": []
+}

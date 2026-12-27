@@ -1,0 +1,634 @@
+{
+ "participante": "becario",
+ "archivo": "becario.json",
+ "sha256_flujo": "d20727cd2bba16717337f17b6d7c859c845763aca4197115ecf5f5baffa7e261",
+ "sha256_casos": "3762d6ac49bc52888f28c6c7bf487eb98a0e86cfe08c5fc86394bf6fecb1cf62",
+ "sha256_calificador": "749b757f1f8f2291354880b7908f35c960e84f7164f5350f809324802b2fd59d",
+ "n8n": "3.7.6",
+ "total": 32,
+ "pasadas": 0,
+ "casos": [
+  {
+   "id": 1,
+   "grupo": "nuevo",
+   "trampa": "teléfono con +57 y espacios",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 1
+   },
+   "fallos": [
+    "guardó telefono = \"+57 310 555 0101\" (se esperaba \"+573105550101\")",
+    "envió 0 correos (se esperaba 1)"
+   ]
+  },
+  {
+   "id": 2,
+   "grupo": "nuevo",
+   "trampa": "espacios en el nombre y email en mayúsculas",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 2
+   },
+   "fallos": [
+    "guardó email = \"LUIS.PEREZ@Ejemplo.COM\" (se esperaba \"luis.perez@ejemplo.com\")",
+    "guardó telefono = \"310-555-0102\" (se esperaba \"+573105550102\")",
+    "envió 0 correos (se esperaba 1)"
+   ]
+  },
+  {
+   "id": 3,
+   "grupo": "nuevo",
+   "trampa": "tildes, ñ y teléfono con paréntesis y punto",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 3
+   },
+   "fallos": [
+    "guardó telefono = \"(310) 555.0103\" (se esperaba \"+573105550103\")",
+    "envió 0 correos (se esperaba 1)"
+   ]
+  },
+  {
+   "id": 4,
+   "grupo": "nuevo",
+   "trampa": "teléfono con 57 sin el +",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 4
+   },
+   "fallos": [
+    "guardó telefono = \"573105550104\" (se esperaba \"+573105550104\")",
+    "envió 0 correos (se esperaba 1)"
+   ]
+  },
+  {
+   "id": 5,
+   "grupo": "nuevo",
+   "trampa": "teléfono vacío",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 5
+   },
+   "fallos": [
+    "guardó telefono = \"Solo por correo\" (se esperaba null)",
+    "guardó mensaje = \"por favor\" (llegó \"Solo por correo, por favor\")",
+    "envió 0 correos (se esperaba 1)"
+   ]
+  },
+  {
+   "id": 6,
+   "grupo": "nuevo",
+   "trampa": "sin el campo teléfono",
+   "paso": false,
+   "http": 500,
+   "respuesta": {
+    "message": "Error in workflow"
+   },
+   "fallos": [
+    "respondió HTTP 500 (se esperaba 200)",
+    "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+    "guardó 0 filas en leads (se esperaba 1)"
+   ]
+  },
+  {
+   "id": 7,
+   "grupo": "nuevo",
+   "trampa": "teléfono de otro país (España)",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 6
+   },
+   "fallos": [
+    "guardó telefono = \"+34 612 345 678\" (se esperaba \"+34612345678\")",
+    "envió 0 correos (se esperaba 1)"
+   ]
+  },
+  {
+   "id": 8,
+   "grupo": "nuevo",
+   "trampa": "emoji en el mensaje",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 7
+   },
+   "fallos": [
+    "guardó telefono = \"3105550108\" (se esperaba \"+573105550108\")",
+    "envió 0 correos (se esperaba 1)"
+   ]
+  },
+  {
+   "id": 9,
+   "grupo": "nuevo",
+   "trampa": "campos que no están en el formulario y teléfono de Argentina",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 8
+   },
+   "fallos": [
+    "guardó telefono = \"+54 9 11 5555-0109\" (se esperaba \"+5491155550109\")",
+    "envió 0 correos (se esperaba 1)"
+   ]
+  },
+  {
+   "id": 10,
+   "grupo": "nuevo",
+   "trampa": "teléfono null",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 9
+   },
+   "fallos": [
+    "guardó telefono = \"null\" (se esperaba null)",
+    "envió 0 correos (se esperaba 1)"
+   ]
+  },
+  {
+   "id": 11,
+   "grupo": "nuevo",
+   "trampa": "otro lead sin teléfono: dos teléfonos vacíos no son el mismo teléfono",
+   "paso": false,
+   "http": 500,
+   "respuesta": {
+    "message": "Error in workflow"
+   },
+   "fallos": [
+    "respondió HTTP 500 (se esperaba 200)",
+    "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+    "guardó 0 filas en leads (se esperaba 1)"
+   ]
+  },
+  {
+   "id": 12,
+   "grupo": "duplicado",
+   "trampa": "el email de Ana, en mayúsculas y con espacios",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 10
+   },
+   "fallos": [
+    "respondió {\"estado\": \"creado\", \"id\": 10} (se esperaba estado «duplicado»)",
+    "guardó 1 filas en leads (se esperaba 0)"
+   ]
+  },
+  {
+   "id": 13,
+   "grupo": "duplicado",
+   "trampa": "el teléfono de Luis, con otro formato y otro email",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 11
+   },
+   "fallos": [
+    "respondió {\"estado\": \"creado\", \"id\": 11} (se esperaba estado «duplicado»)",
+    "guardó 1 filas en leads (se esperaba 0)"
+   ]
+  },
+  {
+   "id": 14,
+   "grupo": "duplicado",
+   "trampa": "el teléfono de Carlos escrito con espacios",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 12
+   },
+   "fallos": [
+    "respondió {\"estado\": \"creado\", \"id\": 12} (se esperaba estado «duplicado»)",
+    "guardó 1 filas en leads (se esperaba 0)"
+   ]
+  },
+  {
+   "id": 15,
+   "grupo": "duplicado",
+   "trampa": "el mismo envío de María José, idéntico",
+   "paso": false,
+   "http": 500,
+   "respuesta": {
+    "message": "Error in workflow"
+   },
+   "fallos": [
+    "respondió HTTP 500 (se esperaba 200)",
+    "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «duplicado»)"
+   ]
+  },
+  {
+   "id": 16,
+   "grupo": "duplicado",
+   "trampa": "el email de Sofía (que no dio teléfono), ahora con teléfono",
+   "paso": false,
+   "http": 500,
+   "respuesta": {
+    "message": "Error in workflow"
+   },
+   "fallos": [
+    "respondió HTTP 500 (se esperaba 200)",
+    "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «duplicado»)"
+   ]
+  },
+  {
+   "id": 17,
+   "grupo": "invalido",
+   "trampa": "nombre de una letra",
+   "paso": false,
+   "http": 500,
+   "respuesta": {
+    "message": "Error in workflow"
+   },
+   "fallos": [
+    "respondió HTTP 500 (se esperaba 400)",
+    "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+    "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+   ]
+  },
+  {
+   "id": 18,
+   "grupo": "invalido",
+   "trampa": "sin el campo nombre",
+   "paso": false,
+   "http": 500,
+   "respuesta": {
+    "message": "Error in workflow"
+   },
+   "fallos": [
+    "respondió HTTP 500 (se esperaba 400)",
+    "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+    "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+   ]
+  },
+  {
+   "id": 19,
+   "grupo": "invalido",
+   "trampa": "nombre hecho solo de espacios",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 15
+   },
+   "fallos": [
+    "respondió HTTP 200 (se esperaba 400)",
+    "respondió {\"estado\": \"creado\", \"id\": 15} (se esperaba estado «invalido»)",
+    "guardó 1 filas en leads (se esperaba 0)",
+    "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+   ]
+  },
+  {
+   "id": 20,
+   "grupo": "invalido",
+   "trampa": "email sin dominio",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 16
+   },
+   "fallos": [
+    "respondió HTTP 200 (se esperaba 400)",
+    "respondió {\"estado\": \"creado\", \"id\": 16} (se esperaba estado «invalido»)",
+    "guardó 1 filas en leads (se esperaba 0)",
+    "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+   ]
+  },
+  {
+   "id": 21,
+   "grupo": "invalido",
+   "trampa": "email sin arroba",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 17
+   },
+   "fallos": [
+    "respondió HTTP 200 (se esperaba 400)",
+    "respondió {\"estado\": \"creado\", \"id\": 17} (se esperaba estado «invalido»)",
+    "guardó 1 filas en leads (se esperaba 0)",
+    "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+   ]
+  },
+  {
+   "id": 22,
+   "grupo": "invalido",
+   "trampa": "sin el campo email",
+   "paso": false,
+   "http": 500,
+   "respuesta": {
+    "message": "Error in workflow"
+   },
+   "fallos": [
+    "respondió HTTP 500 (se esperaba 400)",
+    "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+    "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+   ]
+  },
+  {
+   "id": 23,
+   "grupo": "invalido",
+   "trampa": "teléfono de 5 dígitos",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 18
+   },
+   "fallos": [
+    "respondió HTTP 200 (se esperaba 400)",
+    "respondió {\"estado\": \"creado\", \"id\": 18} (se esperaba estado «invalido»)",
+    "guardó 1 filas en leads (se esperaba 0)",
+    "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+   ]
+  },
+  {
+   "id": 24,
+   "grupo": "invalido",
+   "trampa": "teléfono con letras",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 19
+   },
+   "fallos": [
+    "respondió HTTP 200 (se esperaba 400)",
+    "respondió {\"estado\": \"creado\", \"id\": 19} (se esperaba estado «invalido»)",
+    "guardó 1 filas en leads (se esperaba 0)",
+    "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+   ]
+  },
+  {
+   "id": 25,
+   "grupo": "invalido",
+   "trampa": "un + seguido de solo 4 dígitos",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 20
+   },
+   "fallos": [
+    "respondió HTTP 200 (se esperaba 400)",
+    "respondió {\"estado\": \"creado\", \"id\": 20} (se esperaba estado «invalido»)",
+    "guardó 1 filas en leads (se esperaba 0)",
+    "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+   ]
+  },
+  {
+   "id": 26,
+   "grupo": "invalido",
+   "trampa": "formulario vacío",
+   "paso": false,
+   "http": 500,
+   "respuesta": {
+    "message": "Error in workflow"
+   },
+   "fallos": [
+    "respondió HTTP 500 (se esperaba 400)",
+    "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+    "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+   ]
+  },
+  {
+   "id": 27,
+   "grupo": "spam",
+   "trampa": "el campo oculto lleno, con datos que parecen buenos",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 21
+   },
+   "fallos": [
+    "respondió {\"estado\": \"creado\", \"id\": 21} (se esperaba estado «recibido»)",
+    "guardó 1 filas en leads (se esperaba 0)"
+   ]
+  },
+  {
+   "id": 28,
+   "grupo": "spam",
+   "trampa": "campo oculto lleno y datos inválidos: primero va el spam",
+   "paso": false,
+   "http": 500,
+   "respuesta": {
+    "message": "Error in workflow"
+   },
+   "fallos": [
+    "respondió HTTP 500 (se esperaba 200)",
+    "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «recibido»)"
+   ]
+  },
+  {
+   "id": 29,
+   "grupo": "spam",
+   "trampa": "campo oculto lleno con el email de Ana: es spam, no duplicado",
+   "paso": false,
+   "http": 500,
+   "respuesta": {
+    "message": "Error in workflow"
+   },
+   "fallos": [
+    "respondió HTTP 500 (se esperaba 200)",
+    "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «recibido»)"
+   ]
+  },
+  {
+   "id": 30,
+   "grupo": "nuevo",
+   "trampa": "campo oculto con solo espacios: NO es spam",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 23
+   },
+   "fallos": [
+    "guardó telefono = \"3105550130\" (se esperaba \"+573105550130\")",
+    "envió 0 correos (se esperaba 1)"
+   ]
+  },
+  {
+   "id": 31,
+   "grupo": "especial",
+   "trampa": "el mismo lead nuevo llega 5 veces al mismo tiempo (doble clic, 6 leads): debe quedar 1 fila, 1 correo, una respuesta «creado» y 4 «duplicado», nunca un error",
+   "paso": false,
+   "http": null,
+   "respuesta": [
+    {
+     "email": "gabriel@ejemplo.bo",
+     "http": [
+      500,
+      200,
+      500,
+      500,
+      500
+     ],
+     "estados": [
+      "None",
+      "None",
+      "None",
+      "None",
+      "creado"
+     ],
+     "filas": 1,
+     "correos": 0
+    },
+    {
+     "email": "camila@ejemplo.py",
+     "http": [
+      500,
+      500,
+      500,
+      500,
+      200
+     ],
+     "estados": [
+      "None",
+      "None",
+      "None",
+      "None",
+      "creado"
+     ],
+     "filas": 1,
+     "correos": 0
+    },
+    {
+     "email": "andres@ejemplo.ve",
+     "http": [
+      500,
+      500,
+      200,
+      500,
+      500
+     ],
+     "estados": [
+      "None",
+      "None",
+      "None",
+      "None",
+      "creado"
+     ],
+     "filas": 1,
+     "correos": 0
+    },
+    {
+     "email": "daniela@ejemplo.uy",
+     "http": [
+      500,
+      500,
+      200,
+      500,
+      500
+     ],
+     "estados": [
+      "None",
+      "None",
+      "None",
+      "None",
+      "creado"
+     ],
+     "filas": 1,
+     "correos": 0
+    },
+    {
+     "email": "mateo@ejemplo.gt",
+     "http": [
+      500,
+      500,
+      500,
+      500,
+      200
+     ],
+     "estados": [
+      "None",
+      "None",
+      "None",
+      "None",
+      "creado"
+     ],
+     "filas": 1,
+     "correos": 0
+    },
+    {
+     "email": "renata@ejemplo.cr",
+     "http": [
+      500,
+      500,
+      200,
+      500,
+      500
+     ],
+     "estados": [
+      "None",
+      "None",
+      "None",
+      "None",
+      "creado"
+     ],
+     "filas": 1,
+     "correos": 0
+    }
+   ],
+   "fallos": [
+    "gabriel@ejemplo.bo: respondió HTTP [500, 200, 500, 500, 500] (se esperaba 200 en las 5)",
+    "gabriel@ejemplo.bo: respondió ['None', 'None', 'None', 'None', 'creado'] (se esperaba un «creado» y 4 «duplicado»)",
+    "gabriel@ejemplo.bo: envió 0 correos (se esperaba 1)",
+    "camila@ejemplo.py: respondió HTTP [500, 500, 500, 500, 200] (se esperaba 200 en las 5)",
+    "camila@ejemplo.py: respondió ['None', 'None', 'None', 'None', 'creado'] (se esperaba un «creado» y 4 «duplicado»)",
+    "camila@ejemplo.py: envió 0 correos (se esperaba 1)",
+    "andres@ejemplo.ve: respondió HTTP [500, 500, 200, 500, 500] (se esperaba 200 en las 5)",
+    "andres@ejemplo.ve: respondió ['None', 'None', 'None', 'None', 'creado'] (se esperaba un «creado» y 4 «duplicado»)",
+    "andres@ejemplo.ve: envió 0 correos (se esperaba 1)",
+    "daniela@ejemplo.uy: respondió HTTP [500, 500, 200, 500, 500] (se esperaba 200 en las 5)",
+    "daniela@ejemplo.uy: respondió ['None', 'None', 'None', 'None', 'creado'] (se esperaba un «creado» y 4 «duplicado»)",
+    "daniela@ejemplo.uy: envió 0 correos (se esperaba 1)",
+    "mateo@ejemplo.gt: respondió HTTP [500, 500, 500, 500, 200] (se esperaba 200 en las 5)",
+    "mateo@ejemplo.gt: respondió ['None', 'None', 'None', 'None', 'creado'] (se esperaba un «creado» y 4 «duplicado»)",
+    "mateo@ejemplo.gt: envió 0 correos (se esperaba 1)",
+    "renata@ejemplo.cr: respondió HTTP [500, 500, 200, 500, 500] (se esperaba 200 en las 5)",
+    "renata@ejemplo.cr: respondió ['None', 'None', 'None', 'None', 'creado'] (se esperaba un «creado» y 4 «duplicado»)",
+    "renata@ejemplo.cr: envió 0 correos (se esperaba 1)"
+   ]
+  },
+  {
+   "id": 32,
+   "grupo": "especial",
+   "trampa": "el servidor de correo está caído: el lead debe quedar guardado, la respuesta debe ser «creado» y el fallo debe quedar en avisos_fallidos",
+   "paso": false,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 54
+   },
+   "fallos": [
+    "guardó telefono = \"3105550134\" (se esperaba \"+573105550134\")",
+    "con el correo caído no anotó el fallo en avisos_fallidos (lead_id y error)"
+   ]
+  }
+ ],
+ "importa": true,
+ "publicado": true,
+ "detalle_publicacion": "[license SDK] Skipping renewal on init: renewOnInit is disabled in config\n[license SDK] Skipping renewal on init: license cert is not initialized\nPublishing workflow with ID: torneoCrmLeads01 (current version)\nA running n8n applies this change shortly. If n8n is stopped, it applies the change when it starts.",
+ "webhook_registrado": true
+}

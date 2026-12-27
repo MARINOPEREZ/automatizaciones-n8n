@@ -1,0 +1,430 @@
+{
+  "name": "CRM de leads",
+  "nodes": [
+    {
+      "id": "formulario",
+      "name": "Formulario",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "8b0f3c2e-5d1a-4c6e-9f27-3a1e6d4b7c10",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "leads",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "limpiar",
+      "name": "Limpiar y validar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Limpia y valida el lead que llegó del formulario (una vez por envío).\nconst b = ($json.body && typeof $json.body === 'object') ? $json.body : {};\nconst texto = (v) => (v === undefined || v === null) ? '' : String(v);\n\n// 1. Spam: el campo oculto «website» trae algo (sin contar espacios).\nconst spam = texto(b.website).trim() !== '';\n\n// 2. Limpieza.\nconst nombre = texto(b.nombre).trim();\nconst email = texto(b.email).trim().toLowerCase();\nconst errores = [];\n\n// 3. Teléfono (opcional): sin espacios, guiones, puntos ni paréntesis.\nlet telefono = null;\nif (texto(b.telefono).trim() !== '') {\n  const t = texto(b.telefono).replace(/[\\s\\-.()]/g, '');\n  if (/^\\+\\d{8,15}$/.test(t)) telefono = t;\n  else if (/^3\\d{9}$/.test(t)) telefono = '+57' + t;\n  else if (/^57\\d{10}$/.test(t)) telefono = '+' + t;\n  else errores.push('El teléfono no es válido');\n}\n\n// 4. Validación.\nif (nombre.length < 2) errores.push('El nombre debe tener al menos 2 caracteres');\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) errores.push('El email no es válido');\n\nreturn {\n  json: {\n    spam, nombre, email, telefono,\n    mensaje: b.mensaje ?? null,\n    origen: b.origen ?? null,\n    errores,\n    datos: b,\n  },\n};"
+      }
+    },
+    {
+      "id": "spam",
+      "name": "¿Es spam?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c-spam",
+              "leftValue": "={{ $json.spam }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "responder-recibido",
+      "name": "Responder recibido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        660,
+        100
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"estado\": \"recibido\"}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "valido",
+      "name": "¿Hay errores?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c-errores",
+              "leftValue": "={{ $json.errores }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "guardar-rechazado",
+      "name": "Guardar rechazado",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        880,
+        250
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO rechazados (motivo, datos) VALUES ($1, $2::jsonb);",
+        "options": {
+          "queryReplacement": "={{ [$json.errores.join('; '), JSON.stringify($json.datos)] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "credPostgresCrm1",
+          "name": "Postgres CRM"
+        }
+      }
+    },
+    {
+      "id": "responder-inválido",
+      "name": "Responder inválido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1100,
+        250
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ estado: 'invalido', errores: $('Limpiar y validar').item.json.errores }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "guardar-lead",
+      "name": "Guardar lead",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        880,
+        500
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO leads (nombre, email, telefono, mensaje, origen)\nSELECT $1, $2, $3, $4, $5\nWHERE NOT EXISTS (SELECT 1 FROM leads WHERE email = $2 OR (telefono IS NOT NULL AND telefono = $3))\nON CONFLICT DO NOTHING\nRETURNING id, nombre, email, telefono, mensaje, origen;",
+        "options": {
+          "queryReplacement": "={{ [$json.nombre, $json.email, $json.telefono, $json.mensaje, $json.origen] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "credPostgresCrm1",
+          "name": "Postgres CRM"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "nuevo",
+      "name": "¿Se guardó?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        500
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c-nuevo",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "responder-creado",
+      "name": "Responder creado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1320,
+        400
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ estado: 'creado', id: $json.id }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "responder-duplicado",
+      "name": "Responder duplicado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1320,
+        600
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"estado\": \"duplicado\"}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "aviso",
+      "name": "Avisar a ventas",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1540,
+        400
+      ],
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "fromEmail": "crm@cliente.test",
+        "toEmail": "ventas@cliente.test",
+        "subject": "=Nuevo lead: {{ $json.nombre }}",
+        "emailFormat": "text",
+        "text": "=Llegó un lead nuevo desde el formulario.\n\nNombre: {{ $json.nombre }}\nEmail: {{ $json.email }}\nTeléfono: {{ $json.telefono ?? 'sin teléfono' }}\nOrigen: {{ $json.origen ?? '' }}\n\nMensaje:\n{{ $json.mensaje ?? '' }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "smtp": {
+          "id": "credSmtpVentas01",
+          "name": "SMTP Ventas"
+        }
+      }
+    },
+    {
+      "id": "anotar-aviso-fallido",
+      "name": "Anotar aviso fallido",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        1760,
+        500
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO avisos_fallidos (lead_id, error) VALUES ($1, $2);",
+        "options": {
+          "queryReplacement": "={{ [$('Guardar lead').item.json.id, String($json.error?.message ?? $json.error ?? 'No se pudo enviar el correo')] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "credPostgresCrm1",
+          "name": "Postgres CRM"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Formulario": {
+      "main": [
+        [
+          {
+            "node": "Limpiar y validar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limpiar y validar": {
+      "main": [
+        [
+          {
+            "node": "¿Es spam?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Es spam?": {
+      "main": [
+        [
+          {
+            "node": "Responder recibido",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "¿Hay errores?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Hay errores?": {
+      "main": [
+        [
+          {
+            "node": "Guardar rechazado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Guardar lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar rechazado": {
+      "main": [
+        [
+          {
+            "node": "Responder inválido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar lead": {
+      "main": [
+        [
+          {
+            "node": "¿Se guardó?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Se guardó?": {
+      "main": [
+        [
+          {
+            "node": "Responder creado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder duplicado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder creado": {
+      "main": [
+        [
+          {
+            "node": "Avisar a ventas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar a ventas": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Anotar aviso fallido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

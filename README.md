@@ -50,6 +50,32 @@ Mensaje: [`crm-leads/torneo/ENCARGO.md`](crm-leads/torneo/ENCARGO.md). Todo qued
 de los chats (`crm-leads/torneo/HUELLAS.txt`). El banco de pruebas lo hicimos con Claude Code, y Claude compite: por
 eso es público y repetible.
 
+**Resultado** (26 de diciembre de 2026, dos pasadas completas con el mismo resultado):
+
+| IA (versión gratis) | Pruebas pasadas (de 32) | Nota |
+|---|---|---|
+| ChatGPT | 32 | |
+| Gemini | 32 | |
+| Claude | 32 | |
+| Copilot | 32 | recibió el mensaje más tarde: pide iniciar sesión |
+| Perplexity | 32 | |
+| Grok | 0 | entregó un JSON que no se puede importar («dilemmas» donde iba un número) |
+| Qwen | 0 | lee los datos fuera de `body` y usa un parámetro de la versión 1 del nodo Postgres: HTTP 500 en las 32 |
+| *Referencia MenteXYZ* | *32* | *fuera de competencia: hecha con Claude Code* |
+| *El Becario* | *0* | *fuera de competencia: guarda todo tal cual llega* |
+
+Un empate es un empate: las cinco que pasaron todo evitan el doble clic con un solo `INSERT … ON CONFLICT DO NOTHING`.
+
+- Flujos de las IA, tal cual: [`crm-leads/torneo/flujos/`](crm-leads/torneo/flujos/)
+- Resultados por prueba: [`crm-leads/torneo/resultados/`](crm-leads/torneo/resultados/)
+- Referencia MenteXYZ: [`crm-leads/flujo/crm-leads.json`](crm-leads/flujo/crm-leads.json) (su huella estaba publicada
+  antes de los chats)
+- Extra fuera del puntaje, el flujo de Qwen con arreglos nuestros:
+  [`crm-leads/torneo/extra_qwen/`](crm-leads/torneo/extra_qwen/)
+
+Reto: dale el mismo mensaje a otra IA, guarda lo que te entregue en `mi_flujo.json` y califícalo con
+`python pruebas/calificar.py mi_flujo.json --nombre yo`.
+
 ---
 
 ## English summary
@@ -65,3 +91,7 @@ the failure is logged. `pruebas/calificar.py` spins up a fresh n8n, imports a wo
 
 The same brief was given to 7 free AI chatbots in a single message each; the rules, the brief and the test suite were
 frozen in a public commit before the chats.
+
+Result (two full passes, identical): ChatGPT, Gemini, Claude, Copilot and Perplexity passed 32/32; Grok 0 (its JSON
+cannot be imported) and Qwen 0 (HTTP 500 on every test). The reference workflow (made with Claude Code, out of
+competition) passes 32/32.

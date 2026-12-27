@@ -1,0 +1,13 @@
+{
+ "participante": "grok",
+ "archivo": "grok.json",
+ "sha256_flujo": "c5c9875eb4d0f448348710a5d3d6eb18c2b8df5de6d8230eb97eb6f2550e5a6d",
+ "sha256_casos": "3762d6ac49bc52888f28c6c7bf487eb98a0e86cfe08c5fc86394bf6fecb1cf62",
+ "sha256_calificador": "749b757f1f8f2291354880b7908f35c960e84f7164f5350f809324802b2fd59d",
+ "n8n": "3.7.6",
+ "total": 32,
+ "pasadas": 0,
+ "casos": [],
+ "importa": false,
+ "detalle": "no es un JSON válido (Expecting value: line 299 column 22 (char 10605))"
+}

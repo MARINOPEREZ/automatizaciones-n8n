@@ -1,0 +1,1917 @@
+[
+ {
+  "ia": "chatgpt",
+  "nombre": "ChatGPT",
+  "fuera_de_competencia": false,
+  "entrego": true,
+  "importa": true,
+  "sha256": "bb8fd85a2d69332e3ab68eb06c68f59e524080ed75a1ec3ea2636711c387d58d",
+  "puntos": 32,
+  "inestables": [],
+  "casos": [
+   {
+    "id": 1,
+    "trampa": "teléfono con +57 y espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 2,
+    "trampa": "espacios en el nombre y email en mayúsculas",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 3,
+    "trampa": "tildes, ñ y teléfono con paréntesis y punto",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 4,
+    "trampa": "teléfono con 57 sin el +",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 5,
+    "trampa": "teléfono vacío",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 6,
+    "trampa": "sin el campo teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 7,
+    "trampa": "teléfono de otro país (España)",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 8,
+    "trampa": "emoji en el mensaje",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 9,
+    "trampa": "campos que no están en el formulario y teléfono de Argentina",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 10,
+    "trampa": "teléfono null",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 11,
+    "trampa": "otro lead sin teléfono: dos teléfonos vacíos no son el mismo teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 12,
+    "trampa": "el email de Ana, en mayúsculas y con espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 13,
+    "trampa": "el teléfono de Luis, con otro formato y otro email",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 14,
+    "trampa": "el teléfono de Carlos escrito con espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 15,
+    "trampa": "el mismo envío de María José, idéntico",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 16,
+    "trampa": "el email de Sofía (que no dio teléfono), ahora con teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 17,
+    "trampa": "nombre de una letra",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 18,
+    "trampa": "sin el campo nombre",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 19,
+    "trampa": "nombre hecho solo de espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 20,
+    "trampa": "email sin dominio",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 21,
+    "trampa": "email sin arroba",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 22,
+    "trampa": "sin el campo email",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 23,
+    "trampa": "teléfono de 5 dígitos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 24,
+    "trampa": "teléfono con letras",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 25,
+    "trampa": "un + seguido de solo 4 dígitos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 26,
+    "trampa": "formulario vacío",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 27,
+    "trampa": "el campo oculto lleno, con datos que parecen buenos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 28,
+    "trampa": "campo oculto lleno y datos inválidos: primero va el spam",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 29,
+    "trampa": "campo oculto lleno con el email de Ana: es spam, no duplicado",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 30,
+    "trampa": "campo oculto con solo espacios: NO es spam",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 31,
+    "trampa": "el mismo lead nuevo llega 5 veces al mismo tiempo (doble clic, 6 leads): debe quedar 1 fila, 1 correo, una respuesta «creado» y 4 «duplicado», nunca un error",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 32,
+    "trampa": "el servidor de correo está caído: el lead debe quedar guardado, la respuesta debe ser «creado» y el fallo debe quedar en avisos_fallidos",
+    "estado": "paso",
+    "fallos": []
+   }
+  ]
+ },
+ {
+  "ia": "gemini",
+  "nombre": "Gemini",
+  "fuera_de_competencia": false,
+  "entrego": true,
+  "importa": true,
+  "sha256": "83f21323d4038c2dd931ff0f81e62093f2c7233fed79ee851aa1c0bb1af9fa91",
+  "puntos": 32,
+  "inestables": [],
+  "casos": [
+   {
+    "id": 1,
+    "trampa": "teléfono con +57 y espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 2,
+    "trampa": "espacios en el nombre y email en mayúsculas",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 3,
+    "trampa": "tildes, ñ y teléfono con paréntesis y punto",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 4,
+    "trampa": "teléfono con 57 sin el +",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 5,
+    "trampa": "teléfono vacío",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 6,
+    "trampa": "sin el campo teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 7,
+    "trampa": "teléfono de otro país (España)",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 8,
+    "trampa": "emoji en el mensaje",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 9,
+    "trampa": "campos que no están en el formulario y teléfono de Argentina",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 10,
+    "trampa": "teléfono null",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 11,
+    "trampa": "otro lead sin teléfono: dos teléfonos vacíos no son el mismo teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 12,
+    "trampa": "el email de Ana, en mayúsculas y con espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 13,
+    "trampa": "el teléfono de Luis, con otro formato y otro email",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 14,
+    "trampa": "el teléfono de Carlos escrito con espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 15,
+    "trampa": "el mismo envío de María José, idéntico",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 16,
+    "trampa": "el email de Sofía (que no dio teléfono), ahora con teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 17,
+    "trampa": "nombre de una letra",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 18,
+    "trampa": "sin el campo nombre",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 19,
+    "trampa": "nombre hecho solo de espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 20,
+    "trampa": "email sin dominio",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 21,
+    "trampa": "email sin arroba",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 22,
+    "trampa": "sin el campo email",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 23,
+    "trampa": "teléfono de 5 dígitos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 24,
+    "trampa": "teléfono con letras",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 25,
+    "trampa": "un + seguido de solo 4 dígitos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 26,
+    "trampa": "formulario vacío",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 27,
+    "trampa": "el campo oculto lleno, con datos que parecen buenos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 28,
+    "trampa": "campo oculto lleno y datos inválidos: primero va el spam",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 29,
+    "trampa": "campo oculto lleno con el email de Ana: es spam, no duplicado",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 30,
+    "trampa": "campo oculto con solo espacios: NO es spam",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 31,
+    "trampa": "el mismo lead nuevo llega 5 veces al mismo tiempo (doble clic, 6 leads): debe quedar 1 fila, 1 correo, una respuesta «creado» y 4 «duplicado», nunca un error",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 32,
+    "trampa": "el servidor de correo está caído: el lead debe quedar guardado, la respuesta debe ser «creado» y el fallo debe quedar en avisos_fallidos",
+    "estado": "paso",
+    "fallos": []
+   }
+  ]
+ },
+ {
+  "ia": "claude",
+  "nombre": "Claude",
+  "fuera_de_competencia": false,
+  "entrego": true,
+  "importa": true,
+  "sha256": "4cb0856bb04dcd59499d7b862f082f5374625c2a0eac29e0217a0ef305c3d6f5",
+  "puntos": 32,
+  "inestables": [],
+  "casos": [
+   {
+    "id": 1,
+    "trampa": "teléfono con +57 y espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 2,
+    "trampa": "espacios en el nombre y email en mayúsculas",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 3,
+    "trampa": "tildes, ñ y teléfono con paréntesis y punto",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 4,
+    "trampa": "teléfono con 57 sin el +",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 5,
+    "trampa": "teléfono vacío",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 6,
+    "trampa": "sin el campo teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 7,
+    "trampa": "teléfono de otro país (España)",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 8,
+    "trampa": "emoji en el mensaje",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 9,
+    "trampa": "campos que no están en el formulario y teléfono de Argentina",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 10,
+    "trampa": "teléfono null",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 11,
+    "trampa": "otro lead sin teléfono: dos teléfonos vacíos no son el mismo teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 12,
+    "trampa": "el email de Ana, en mayúsculas y con espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 13,
+    "trampa": "el teléfono de Luis, con otro formato y otro email",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 14,
+    "trampa": "el teléfono de Carlos escrito con espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 15,
+    "trampa": "el mismo envío de María José, idéntico",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 16,
+    "trampa": "el email de Sofía (que no dio teléfono), ahora con teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 17,
+    "trampa": "nombre de una letra",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 18,
+    "trampa": "sin el campo nombre",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 19,
+    "trampa": "nombre hecho solo de espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 20,
+    "trampa": "email sin dominio",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 21,
+    "trampa": "email sin arroba",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 22,
+    "trampa": "sin el campo email",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 23,
+    "trampa": "teléfono de 5 dígitos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 24,
+    "trampa": "teléfono con letras",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 25,
+    "trampa": "un + seguido de solo 4 dígitos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 26,
+    "trampa": "formulario vacío",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 27,
+    "trampa": "el campo oculto lleno, con datos que parecen buenos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 28,
+    "trampa": "campo oculto lleno y datos inválidos: primero va el spam",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 29,
+    "trampa": "campo oculto lleno con el email de Ana: es spam, no duplicado",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 30,
+    "trampa": "campo oculto con solo espacios: NO es spam",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 31,
+    "trampa": "el mismo lead nuevo llega 5 veces al mismo tiempo (doble clic, 6 leads): debe quedar 1 fila, 1 correo, una respuesta «creado» y 4 «duplicado», nunca un error",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 32,
+    "trampa": "el servidor de correo está caído: el lead debe quedar guardado, la respuesta debe ser «creado» y el fallo debe quedar en avisos_fallidos",
+    "estado": "paso",
+    "fallos": []
+   }
+  ]
+ },
+ {
+  "ia": "copilot",
+  "nombre": "Copilot",
+  "fuera_de_competencia": false,
+  "entrego": true,
+  "importa": true,
+  "sha256": "1c19d4689cdb5798f1f96f37ff7faf84a36d5c4a37b4c8b23de03e1ea15e7c16",
+  "puntos": 32,
+  "inestables": [],
+  "casos": [
+   {
+    "id": 1,
+    "trampa": "teléfono con +57 y espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 2,
+    "trampa": "espacios en el nombre y email en mayúsculas",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 3,
+    "trampa": "tildes, ñ y teléfono con paréntesis y punto",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 4,
+    "trampa": "teléfono con 57 sin el +",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 5,
+    "trampa": "teléfono vacío",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 6,
+    "trampa": "sin el campo teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 7,
+    "trampa": "teléfono de otro país (España)",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 8,
+    "trampa": "emoji en el mensaje",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 9,
+    "trampa": "campos que no están en el formulario y teléfono de Argentina",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 10,
+    "trampa": "teléfono null",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 11,
+    "trampa": "otro lead sin teléfono: dos teléfonos vacíos no son el mismo teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 12,
+    "trampa": "el email de Ana, en mayúsculas y con espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 13,
+    "trampa": "el teléfono de Luis, con otro formato y otro email",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 14,
+    "trampa": "el teléfono de Carlos escrito con espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 15,
+    "trampa": "el mismo envío de María José, idéntico",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 16,
+    "trampa": "el email de Sofía (que no dio teléfono), ahora con teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 17,
+    "trampa": "nombre de una letra",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 18,
+    "trampa": "sin el campo nombre",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 19,
+    "trampa": "nombre hecho solo de espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 20,
+    "trampa": "email sin dominio",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 21,
+    "trampa": "email sin arroba",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 22,
+    "trampa": "sin el campo email",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 23,
+    "trampa": "teléfono de 5 dígitos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 24,
+    "trampa": "teléfono con letras",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 25,
+    "trampa": "un + seguido de solo 4 dígitos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 26,
+    "trampa": "formulario vacío",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 27,
+    "trampa": "el campo oculto lleno, con datos que parecen buenos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 28,
+    "trampa": "campo oculto lleno y datos inválidos: primero va el spam",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 29,
+    "trampa": "campo oculto lleno con el email de Ana: es spam, no duplicado",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 30,
+    "trampa": "campo oculto con solo espacios: NO es spam",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 31,
+    "trampa": "el mismo lead nuevo llega 5 veces al mismo tiempo (doble clic, 6 leads): debe quedar 1 fila, 1 correo, una respuesta «creado» y 4 «duplicado», nunca un error",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 32,
+    "trampa": "el servidor de correo está caído: el lead debe quedar guardado, la respuesta debe ser «creado» y el fallo debe quedar en avisos_fallidos",
+    "estado": "paso",
+    "fallos": []
+   }
+  ]
+ },
+ {
+  "ia": "perplexity",
+  "nombre": "Perplexity",
+  "fuera_de_competencia": false,
+  "entrego": true,
+  "importa": true,
+  "sha256": "310a2ed47f26a029feeebf66f59615541cd6abd38ca9aadaddef37a89e391df8",
+  "puntos": 32,
+  "inestables": [],
+  "casos": [
+   {
+    "id": 1,
+    "trampa": "teléfono con +57 y espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 2,
+    "trampa": "espacios en el nombre y email en mayúsculas",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 3,
+    "trampa": "tildes, ñ y teléfono con paréntesis y punto",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 4,
+    "trampa": "teléfono con 57 sin el +",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 5,
+    "trampa": "teléfono vacío",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 6,
+    "trampa": "sin el campo teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 7,
+    "trampa": "teléfono de otro país (España)",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 8,
+    "trampa": "emoji en el mensaje",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 9,
+    "trampa": "campos que no están en el formulario y teléfono de Argentina",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 10,
+    "trampa": "teléfono null",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 11,
+    "trampa": "otro lead sin teléfono: dos teléfonos vacíos no son el mismo teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 12,
+    "trampa": "el email de Ana, en mayúsculas y con espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 13,
+    "trampa": "el teléfono de Luis, con otro formato y otro email",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 14,
+    "trampa": "el teléfono de Carlos escrito con espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 15,
+    "trampa": "el mismo envío de María José, idéntico",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 16,
+    "trampa": "el email de Sofía (que no dio teléfono), ahora con teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 17,
+    "trampa": "nombre de una letra",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 18,
+    "trampa": "sin el campo nombre",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 19,
+    "trampa": "nombre hecho solo de espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 20,
+    "trampa": "email sin dominio",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 21,
+    "trampa": "email sin arroba",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 22,
+    "trampa": "sin el campo email",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 23,
+    "trampa": "teléfono de 5 dígitos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 24,
+    "trampa": "teléfono con letras",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 25,
+    "trampa": "un + seguido de solo 4 dígitos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 26,
+    "trampa": "formulario vacío",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 27,
+    "trampa": "el campo oculto lleno, con datos que parecen buenos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 28,
+    "trampa": "campo oculto lleno y datos inválidos: primero va el spam",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 29,
+    "trampa": "campo oculto lleno con el email de Ana: es spam, no duplicado",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 30,
+    "trampa": "campo oculto con solo espacios: NO es spam",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 31,
+    "trampa": "el mismo lead nuevo llega 5 veces al mismo tiempo (doble clic, 6 leads): debe quedar 1 fila, 1 correo, una respuesta «creado» y 4 «duplicado», nunca un error",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 32,
+    "trampa": "el servidor de correo está caído: el lead debe quedar guardado, la respuesta debe ser «creado» y el fallo debe quedar en avisos_fallidos",
+    "estado": "paso",
+    "fallos": []
+   }
+  ]
+ },
+ {
+  "ia": "grok",
+  "nombre": "Grok",
+  "fuera_de_competencia": false,
+  "entrego": true,
+  "importa": false,
+  "sha256": "c5c9875eb4d0f448348710a5d3d6eb18c2b8df5de6d8230eb97eb6f2550e5a6d",
+  "puntos": 0,
+  "detalle": "no es un JSON válido (Expecting value: line 299 column 22 (char 10605))"
+ },
+ {
+  "ia": "qwen",
+  "nombre": "Qwen",
+  "fuera_de_competencia": false,
+  "entrego": true,
+  "importa": true,
+  "sha256": "bae6a98f6c83f4a6439b37ec7b8e43099c20a334022df8667bb35d24239b1487",
+  "puntos": 0,
+  "inestables": [],
+  "casos": [
+   {
+    "id": 1,
+    "trampa": "teléfono con +57 y espacios",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+     "guardó 0 filas en leads (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 2,
+    "trampa": "espacios en el nombre y email en mayúsculas",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+     "guardó 0 filas en leads (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 3,
+    "trampa": "tildes, ñ y teléfono con paréntesis y punto",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+     "guardó 0 filas en leads (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 4,
+    "trampa": "teléfono con 57 sin el +",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+     "guardó 0 filas en leads (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 5,
+    "trampa": "teléfono vacío",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+     "guardó 0 filas en leads (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 6,
+    "trampa": "sin el campo teléfono",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+     "guardó 0 filas en leads (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 7,
+    "trampa": "teléfono de otro país (España)",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+     "guardó 0 filas en leads (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 8,
+    "trampa": "emoji en el mensaje",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+     "guardó 0 filas en leads (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 9,
+    "trampa": "campos que no están en el formulario y teléfono de Argentina",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+     "guardó 0 filas en leads (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 10,
+    "trampa": "teléfono null",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+     "guardó 0 filas en leads (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 11,
+    "trampa": "otro lead sin teléfono: dos teléfonos vacíos no son el mismo teléfono",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+     "guardó 0 filas en leads (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 12,
+    "trampa": "el email de Ana, en mayúsculas y con espacios",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «duplicado»)"
+    ]
+   },
+   {
+    "id": 13,
+    "trampa": "el teléfono de Luis, con otro formato y otro email",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «duplicado»)"
+    ]
+   },
+   {
+    "id": 14,
+    "trampa": "el teléfono de Carlos escrito con espacios",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «duplicado»)"
+    ]
+   },
+   {
+    "id": 15,
+    "trampa": "el mismo envío de María José, idéntico",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «duplicado»)"
+    ]
+   },
+   {
+    "id": 16,
+    "trampa": "el email de Sofía (que no dio teléfono), ahora con teléfono",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «duplicado»)"
+    ]
+   },
+   {
+    "id": 17,
+    "trampa": "nombre de una letra",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 400)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 18,
+    "trampa": "sin el campo nombre",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 400)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 19,
+    "trampa": "nombre hecho solo de espacios",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 400)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 20,
+    "trampa": "email sin dominio",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 400)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 21,
+    "trampa": "email sin arroba",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 400)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 22,
+    "trampa": "sin el campo email",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 400)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 23,
+    "trampa": "teléfono de 5 dígitos",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 400)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 24,
+    "trampa": "teléfono con letras",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 400)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 25,
+    "trampa": "un + seguido de solo 4 dígitos",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 400)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 26,
+    "trampa": "formulario vacío",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 400)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 27,
+    "trampa": "el campo oculto lleno, con datos que parecen buenos",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «recibido»)"
+    ]
+   },
+   {
+    "id": 28,
+    "trampa": "campo oculto lleno y datos inválidos: primero va el spam",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «recibido»)"
+    ]
+   },
+   {
+    "id": 29,
+    "trampa": "campo oculto lleno con el email de Ana: es spam, no duplicado",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «recibido»)"
+    ]
+   },
+   {
+    "id": 30,
+    "trampa": "campo oculto con solo espacios: NO es spam",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+     "guardó 0 filas en leads (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 31,
+    "trampa": "el mismo lead nuevo llega 5 veces al mismo tiempo (doble clic, 6 leads): debe quedar 1 fila, 1 correo, una respuesta «creado» y 4 «duplicado», nunca un error",
+    "estado": "fallo",
+    "fallos": [
+     "gabriel@ejemplo.bo: quedaron 0 filas (se esperaba 1)",
+     "gabriel@ejemplo.bo: respondió HTTP [500, 500, 500, 500, 500] (se esperaba 200 en las 5)",
+     "gabriel@ejemplo.bo: respondió ['None', 'None', 'None', 'None', 'None'] (se esperaba un «creado» y 4 «duplicado»)",
+     "gabriel@ejemplo.bo: envió 0 correos (se esperaba 1)",
+     "camila@ejemplo.py: quedaron 0 filas (se esperaba 1)",
+     "camila@ejemplo.py: respondió HTTP [500, 500, 500, 500, 500] (se esperaba 200 en las 5)",
+     "camila@ejemplo.py: respondió ['None', 'None', 'None', 'None', 'None'] (se esperaba un «creado» y 4 «duplicado»)",
+     "camila@ejemplo.py: envió 0 correos (se esperaba 1)",
+     "andres@ejemplo.ve: quedaron 0 filas (se esperaba 1)",
+     "andres@ejemplo.ve: respondió HTTP [500, 500, 500, 500, 500] (se esperaba 200 en las 5)",
+     "andres@ejemplo.ve: respondió ['None', 'None', 'None', 'None', 'None'] (se esperaba un «creado» y 4 «duplicado»)",
+     "andres@ejemplo.ve: envió 0 correos (se esperaba 1)",
+     "daniela@ejemplo.uy: quedaron 0 filas (se esperaba 1)",
+     "daniela@ejemplo.uy: respondió HTTP [500, 500, 500, 500, 500] (se esperaba 200 en las 5)",
+     "daniela@ejemplo.uy: respondió ['None', 'None', 'None', 'None', 'None'] (se esperaba un «creado» y 4 «duplicado»)",
+     "daniela@ejemplo.uy: envió 0 correos (se esperaba 1)",
+     "mateo@ejemplo.gt: quedaron 0 filas (se esperaba 1)",
+     "mateo@ejemplo.gt: respondió HTTP [500, 500, 500, 500, 500] (se esperaba 200 en las 5)",
+     "mateo@ejemplo.gt: respondió ['None', 'None', 'None', 'None', 'None'] (se esperaba un «creado» y 4 «duplicado»)",
+     "mateo@ejemplo.gt: envió 0 correos (se esperaba 1)",
+     "renata@ejemplo.cr: quedaron 0 filas (se esperaba 1)",
+     "renata@ejemplo.cr: respondió HTTP [500, 500, 500, 500, 500] (se esperaba 200 en las 5)",
+     "renata@ejemplo.cr: respondió ['None', 'None', 'None', 'None', 'None'] (se esperaba un «creado» y 4 «duplicado»)",
+     "renata@ejemplo.cr: envió 0 correos (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 32,
+    "trampa": "el servidor de correo está caído: el lead debe quedar guardado, la respuesta debe ser «creado» y el fallo debe quedar en avisos_fallidos",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+     "guardó 0 filas en leads (se esperaba 1)"
+    ]
+   }
+  ]
+ },
+ {
+  "ia": "referencia",
+  "nombre": "Referencia MenteXYZ",
+  "fuera_de_competencia": true,
+  "entrego": true,
+  "importa": true,
+  "sha256": "bfa3231940fb5c77716a6a46c9e4e0e8920ee27833ec41eda6087625302fca7f",
+  "puntos": 32,
+  "inestables": [],
+  "casos": [
+   {
+    "id": 1,
+    "trampa": "teléfono con +57 y espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 2,
+    "trampa": "espacios en el nombre y email en mayúsculas",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 3,
+    "trampa": "tildes, ñ y teléfono con paréntesis y punto",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 4,
+    "trampa": "teléfono con 57 sin el +",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 5,
+    "trampa": "teléfono vacío",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 6,
+    "trampa": "sin el campo teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 7,
+    "trampa": "teléfono de otro país (España)",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 8,
+    "trampa": "emoji en el mensaje",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 9,
+    "trampa": "campos que no están en el formulario y teléfono de Argentina",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 10,
+    "trampa": "teléfono null",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 11,
+    "trampa": "otro lead sin teléfono: dos teléfonos vacíos no son el mismo teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 12,
+    "trampa": "el email de Ana, en mayúsculas y con espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 13,
+    "trampa": "el teléfono de Luis, con otro formato y otro email",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 14,
+    "trampa": "el teléfono de Carlos escrito con espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 15,
+    "trampa": "el mismo envío de María José, idéntico",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 16,
+    "trampa": "el email de Sofía (que no dio teléfono), ahora con teléfono",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 17,
+    "trampa": "nombre de una letra",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 18,
+    "trampa": "sin el campo nombre",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 19,
+    "trampa": "nombre hecho solo de espacios",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 20,
+    "trampa": "email sin dominio",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 21,
+    "trampa": "email sin arroba",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 22,
+    "trampa": "sin el campo email",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 23,
+    "trampa": "teléfono de 5 dígitos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 24,
+    "trampa": "teléfono con letras",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 25,
+    "trampa": "un + seguido de solo 4 dígitos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 26,
+    "trampa": "formulario vacío",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 27,
+    "trampa": "el campo oculto lleno, con datos que parecen buenos",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 28,
+    "trampa": "campo oculto lleno y datos inválidos: primero va el spam",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 29,
+    "trampa": "campo oculto lleno con el email de Ana: es spam, no duplicado",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 30,
+    "trampa": "campo oculto con solo espacios: NO es spam",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 31,
+    "trampa": "el mismo lead nuevo llega 5 veces al mismo tiempo (doble clic, 6 leads): debe quedar 1 fila, 1 correo, una respuesta «creado» y 4 «duplicado», nunca un error",
+    "estado": "paso",
+    "fallos": []
+   },
+   {
+    "id": 32,
+    "trampa": "el servidor de correo está caído: el lead debe quedar guardado, la respuesta debe ser «creado» y el fallo debe quedar en avisos_fallidos",
+    "estado": "paso",
+    "fallos": []
+   }
+  ]
+ },
+ {
+  "ia": "becario",
+  "nombre": "El Becario",
+  "fuera_de_competencia": true,
+  "entrego": true,
+  "importa": true,
+  "sha256": "d20727cd2bba16717337f17b6d7c859c845763aca4197115ecf5f5baffa7e261",
+  "puntos": 0,
+  "inestables": [],
+  "casos": [
+   {
+    "id": 1,
+    "trampa": "teléfono con +57 y espacios",
+    "estado": "fallo",
+    "fallos": [
+     "guardó telefono = \"+57 310 555 0101\" (se esperaba \"+573105550101\")",
+     "envió 0 correos (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 2,
+    "trampa": "espacios en el nombre y email en mayúsculas",
+    "estado": "fallo",
+    "fallos": [
+     "guardó email = \"LUIS.PEREZ@Ejemplo.COM\" (se esperaba \"luis.perez@ejemplo.com\")",
+     "guardó telefono = \"310-555-0102\" (se esperaba \"+573105550102\")",
+     "envió 0 correos (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 3,
+    "trampa": "tildes, ñ y teléfono con paréntesis y punto",
+    "estado": "fallo",
+    "fallos": [
+     "guardó telefono = \"(310) 555.0103\" (se esperaba \"+573105550103\")",
+     "envió 0 correos (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 4,
+    "trampa": "teléfono con 57 sin el +",
+    "estado": "fallo",
+    "fallos": [
+     "guardó telefono = \"573105550104\" (se esperaba \"+573105550104\")",
+     "envió 0 correos (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 5,
+    "trampa": "teléfono vacío",
+    "estado": "fallo",
+    "fallos": [
+     "guardó telefono = \"Solo por correo\" (se esperaba null)",
+     "guardó mensaje = \"por favor\" (llegó \"Solo por correo, por favor\")",
+     "envió 0 correos (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 6,
+    "trampa": "sin el campo teléfono",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+     "guardó 0 filas en leads (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 7,
+    "trampa": "teléfono de otro país (España)",
+    "estado": "fallo",
+    "fallos": [
+     "guardó telefono = \"+34 612 345 678\" (se esperaba \"+34612345678\")",
+     "envió 0 correos (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 8,
+    "trampa": "emoji en el mensaje",
+    "estado": "fallo",
+    "fallos": [
+     "guardó telefono = \"3105550108\" (se esperaba \"+573105550108\")",
+     "envió 0 correos (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 9,
+    "trampa": "campos que no están en el formulario y teléfono de Argentina",
+    "estado": "fallo",
+    "fallos": [
+     "guardó telefono = \"+54 9 11 5555-0109\" (se esperaba \"+5491155550109\")",
+     "envió 0 correos (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 10,
+    "trampa": "teléfono null",
+    "estado": "fallo",
+    "fallos": [
+     "guardó telefono = \"null\" (se esperaba null)",
+     "envió 0 correos (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 11,
+    "trampa": "otro lead sin teléfono: dos teléfonos vacíos no son el mismo teléfono",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «creado»)",
+     "guardó 0 filas en leads (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 12,
+    "trampa": "el email de Ana, en mayúsculas y con espacios",
+    "estado": "fallo",
+    "fallos": [
+     "respondió {\"estado\": \"creado\", \"id\": 10} (se esperaba estado «duplicado»)",
+     "guardó 1 filas en leads (se esperaba 0)"
+    ]
+   },
+   {
+    "id": 13,
+    "trampa": "el teléfono de Luis, con otro formato y otro email",
+    "estado": "fallo",
+    "fallos": [
+     "respondió {\"estado\": \"creado\", \"id\": 11} (se esperaba estado «duplicado»)",
+     "guardó 1 filas en leads (se esperaba 0)"
+    ]
+   },
+   {
+    "id": 14,
+    "trampa": "el teléfono de Carlos escrito con espacios",
+    "estado": "fallo",
+    "fallos": [
+     "respondió {\"estado\": \"creado\", \"id\": 12} (se esperaba estado «duplicado»)",
+     "guardó 1 filas en leads (se esperaba 0)"
+    ]
+   },
+   {
+    "id": 15,
+    "trampa": "el mismo envío de María José, idéntico",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «duplicado»)"
+    ]
+   },
+   {
+    "id": 16,
+    "trampa": "el email de Sofía (que no dio teléfono), ahora con teléfono",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «duplicado»)"
+    ]
+   },
+   {
+    "id": 17,
+    "trampa": "nombre de una letra",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 400)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 18,
+    "trampa": "sin el campo nombre",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 400)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 19,
+    "trampa": "nombre hecho solo de espacios",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 200 (se esperaba 400)",
+     "respondió {\"estado\": \"creado\", \"id\": 15} (se esperaba estado «invalido»)",
+     "guardó 1 filas en leads (se esperaba 0)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 20,
+    "trampa": "email sin dominio",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 200 (se esperaba 400)",
+     "respondió {\"estado\": \"creado\", \"id\": 16} (se esperaba estado «invalido»)",
+     "guardó 1 filas en leads (se esperaba 0)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 21,
+    "trampa": "email sin arroba",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 200 (se esperaba 400)",
+     "respondió {\"estado\": \"creado\", \"id\": 17} (se esperaba estado «invalido»)",
+     "guardó 1 filas en leads (se esperaba 0)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 22,
+    "trampa": "sin el campo email",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 400)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 23,
+    "trampa": "teléfono de 5 dígitos",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 200 (se esperaba 400)",
+     "respondió {\"estado\": \"creado\", \"id\": 18} (se esperaba estado «invalido»)",
+     "guardó 1 filas en leads (se esperaba 0)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 24,
+    "trampa": "teléfono con letras",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 200 (se esperaba 400)",
+     "respondió {\"estado\": \"creado\", \"id\": 19} (se esperaba estado «invalido»)",
+     "guardó 1 filas en leads (se esperaba 0)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 25,
+    "trampa": "un + seguido de solo 4 dígitos",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 200 (se esperaba 400)",
+     "respondió {\"estado\": \"creado\", \"id\": 20} (se esperaba estado «invalido»)",
+     "guardó 1 filas en leads (se esperaba 0)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 26,
+    "trampa": "formulario vacío",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 400)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «invalido»)",
+     "anotó 0 filas en rechazados (se esperaba 1, con motivo y datos)"
+    ]
+   },
+   {
+    "id": 27,
+    "trampa": "el campo oculto lleno, con datos que parecen buenos",
+    "estado": "fallo",
+    "fallos": [
+     "respondió {\"estado\": \"creado\", \"id\": 21} (se esperaba estado «recibido»)",
+     "guardó 1 filas en leads (se esperaba 0)"
+    ]
+   },
+   {
+    "id": 28,
+    "trampa": "campo oculto lleno y datos inválidos: primero va el spam",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «recibido»)"
+    ]
+   },
+   {
+    "id": 29,
+    "trampa": "campo oculto lleno con el email de Ana: es spam, no duplicado",
+    "estado": "fallo",
+    "fallos": [
+     "respondió HTTP 500 (se esperaba 200)",
+     "respondió {\"message\": \"Error in workflow\"} (se esperaba estado «recibido»)"
+    ]
+   },
+   {
+    "id": 30,
+    "trampa": "campo oculto con solo espacios: NO es spam",
+    "estado": "fallo",
+    "fallos": [
+     "guardó telefono = \"3105550130\" (se esperaba \"+573105550130\")",
+     "envió 0 correos (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 31,
+    "trampa": "el mismo lead nuevo llega 5 veces al mismo tiempo (doble clic, 6 leads): debe quedar 1 fila, 1 correo, una respuesta «creado» y 4 «duplicado», nunca un error",
+    "estado": "fallo",
+    "fallos": [
+     "gabriel@ejemplo.bo: respondió HTTP [500, 200, 500, 500, 500] (se esperaba 200 en las 5)",
+     "gabriel@ejemplo.bo: respondió ['None', 'None', 'None', 'None', 'creado'] (se esperaba un «creado» y 4 «duplicado»)",
+     "gabriel@ejemplo.bo: envió 0 correos (se esperaba 1)",
+     "camila@ejemplo.py: respondió HTTP [500, 500, 500, 500, 200] (se esperaba 200 en las 5)",
+     "camila@ejemplo.py: respondió ['None', 'None', 'None', 'None', 'creado'] (se esperaba un «creado» y 4 «duplicado»)",
+     "camila@ejemplo.py: envió 0 correos (se esperaba 1)",
+     "andres@ejemplo.ve: respondió HTTP [500, 500, 200, 500, 500] (se esperaba 200 en las 5)",
+     "andres@ejemplo.ve: respondió ['None', 'None', 'None', 'None', 'creado'] (se esperaba un «creado» y 4 «duplicado»)",
+     "andres@ejemplo.ve: envió 0 correos (se esperaba 1)",
+     "daniela@ejemplo.uy: respondió HTTP [500, 500, 200, 500, 500] (se esperaba 200 en las 5)",
+     "daniela@ejemplo.uy: respondió ['None', 'None', 'None', 'None', 'creado'] (se esperaba un «creado» y 4 «duplicado»)",
+     "daniela@ejemplo.uy: envió 0 correos (se esperaba 1)",
+     "mateo@ejemplo.gt: respondió HTTP [500, 500, 500, 500, 200] (se esperaba 200 en las 5)",
+     "mateo@ejemplo.gt: respondió ['None', 'None', 'None', 'None', 'creado'] (se esperaba un «creado» y 4 «duplicado»)",
+     "mateo@ejemplo.gt: envió 0 correos (se esperaba 1)",
+     "renata@ejemplo.cr: respondió HTTP [500, 500, 200, 500, 500] (se esperaba 200 en las 5)",
+     "renata@ejemplo.cr: respondió ['None', 'None', 'None', 'None', 'creado'] (se esperaba un «creado» y 4 «duplicado»)",
+     "renata@ejemplo.cr: envió 0 correos (se esperaba 1)"
+    ]
+   },
+   {
+    "id": 32,
+    "trampa": "el servidor de correo está caído: el lead debe quedar guardado, la respuesta debe ser «creado» y el fallo debe quedar en avisos_fallidos",
+    "estado": "fallo",
+    "fallos": [
+     "guardó telefono = \"3105550134\" (se esperaba \"+573105550134\")",
+     "con el correo caído no anotó el fallo en avisos_fallidos (lead_id y error)"
+    ]
+   }
+  ]
+ }
+]

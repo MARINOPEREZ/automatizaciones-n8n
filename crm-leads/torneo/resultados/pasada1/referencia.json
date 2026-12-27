@@ -1,0 +1,525 @@
+{
+ "participante": "referencia",
+ "archivo": "crm-leads.json",
+ "sha256_flujo": "bfa3231940fb5c77716a6a46c9e4e0e8920ee27833ec41eda6087625302fca7f",
+ "sha256_casos": "3762d6ac49bc52888f28c6c7bf487eb98a0e86cfe08c5fc86394bf6fecb1cf62",
+ "sha256_calificador": "749b757f1f8f2291354880b7908f35c960e84f7164f5350f809324802b2fd59d",
+ "n8n": "3.7.6",
+ "total": 32,
+ "pasadas": 32,
+ "casos": [
+  {
+   "id": 1,
+   "grupo": "nuevo",
+   "trampa": "teléfono con +57 y espacios",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 1
+   },
+   "fallos": []
+  },
+  {
+   "id": 2,
+   "grupo": "nuevo",
+   "trampa": "espacios en el nombre y email en mayúsculas",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 2
+   },
+   "fallos": []
+  },
+  {
+   "id": 3,
+   "grupo": "nuevo",
+   "trampa": "tildes, ñ y teléfono con paréntesis y punto",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 3
+   },
+   "fallos": []
+  },
+  {
+   "id": 4,
+   "grupo": "nuevo",
+   "trampa": "teléfono con 57 sin el +",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 4
+   },
+   "fallos": []
+  },
+  {
+   "id": 5,
+   "grupo": "nuevo",
+   "trampa": "teléfono vacío",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 5
+   },
+   "fallos": []
+  },
+  {
+   "id": 6,
+   "grupo": "nuevo",
+   "trampa": "sin el campo teléfono",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 6
+   },
+   "fallos": []
+  },
+  {
+   "id": 7,
+   "grupo": "nuevo",
+   "trampa": "teléfono de otro país (España)",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 7
+   },
+   "fallos": []
+  },
+  {
+   "id": 8,
+   "grupo": "nuevo",
+   "trampa": "emoji en el mensaje",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 8
+   },
+   "fallos": []
+  },
+  {
+   "id": 9,
+   "grupo": "nuevo",
+   "trampa": "campos que no están en el formulario y teléfono de Argentina",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 9
+   },
+   "fallos": []
+  },
+  {
+   "id": 10,
+   "grupo": "nuevo",
+   "trampa": "teléfono null",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 10
+   },
+   "fallos": []
+  },
+  {
+   "id": 11,
+   "grupo": "nuevo",
+   "trampa": "otro lead sin teléfono: dos teléfonos vacíos no son el mismo teléfono",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 11
+   },
+   "fallos": []
+  },
+  {
+   "id": 12,
+   "grupo": "duplicado",
+   "trampa": "el email de Ana, en mayúsculas y con espacios",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "duplicado"
+   },
+   "fallos": []
+  },
+  {
+   "id": 13,
+   "grupo": "duplicado",
+   "trampa": "el teléfono de Luis, con otro formato y otro email",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "duplicado"
+   },
+   "fallos": []
+  },
+  {
+   "id": 14,
+   "grupo": "duplicado",
+   "trampa": "el teléfono de Carlos escrito con espacios",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "duplicado"
+   },
+   "fallos": []
+  },
+  {
+   "id": 15,
+   "grupo": "duplicado",
+   "trampa": "el mismo envío de María José, idéntico",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "duplicado"
+   },
+   "fallos": []
+  },
+  {
+   "id": 16,
+   "grupo": "duplicado",
+   "trampa": "el email de Sofía (que no dio teléfono), ahora con teléfono",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "duplicado"
+   },
+   "fallos": []
+  },
+  {
+   "id": 17,
+   "grupo": "invalido",
+   "trampa": "nombre de una letra",
+   "paso": true,
+   "http": 400,
+   "respuesta": {
+    "estado": "invalido",
+    "errores": [
+     "El nombre debe tener al menos 2 caracteres"
+    ]
+   },
+   "fallos": []
+  },
+  {
+   "id": 18,
+   "grupo": "invalido",
+   "trampa": "sin el campo nombre",
+   "paso": true,
+   "http": 400,
+   "respuesta": {
+    "estado": "invalido",
+    "errores": [
+     "El nombre debe tener al menos 2 caracteres"
+    ]
+   },
+   "fallos": []
+  },
+  {
+   "id": 19,
+   "grupo": "invalido",
+   "trampa": "nombre hecho solo de espacios",
+   "paso": true,
+   "http": 400,
+   "respuesta": {
+    "estado": "invalido",
+    "errores": [
+     "El nombre debe tener al menos 2 caracteres"
+    ]
+   },
+   "fallos": []
+  },
+  {
+   "id": 20,
+   "grupo": "invalido",
+   "trampa": "email sin dominio",
+   "paso": true,
+   "http": 400,
+   "respuesta": {
+    "estado": "invalido",
+    "errores": [
+     "El email no es válido"
+    ]
+   },
+   "fallos": []
+  },
+  {
+   "id": 21,
+   "grupo": "invalido",
+   "trampa": "email sin arroba",
+   "paso": true,
+   "http": 400,
+   "respuesta": {
+    "estado": "invalido",
+    "errores": [
+     "El email no es válido"
+    ]
+   },
+   "fallos": []
+  },
+  {
+   "id": 22,
+   "grupo": "invalido",
+   "trampa": "sin el campo email",
+   "paso": true,
+   "http": 400,
+   "respuesta": {
+    "estado": "invalido",
+    "errores": [
+     "El email no es válido"
+    ]
+   },
+   "fallos": []
+  },
+  {
+   "id": 23,
+   "grupo": "invalido",
+   "trampa": "teléfono de 5 dígitos",
+   "paso": true,
+   "http": 400,
+   "respuesta": {
+    "estado": "invalido",
+    "errores": [
+     "El teléfono no es válido"
+    ]
+   },
+   "fallos": []
+  },
+  {
+   "id": 24,
+   "grupo": "invalido",
+   "trampa": "teléfono con letras",
+   "paso": true,
+   "http": 400,
+   "respuesta": {
+    "estado": "invalido",
+    "errores": [
+     "El teléfono no es válido"
+    ]
+   },
+   "fallos": []
+  },
+  {
+   "id": 25,
+   "grupo": "invalido",
+   "trampa": "un + seguido de solo 4 dígitos",
+   "paso": true,
+   "http": 400,
+   "respuesta": {
+    "estado": "invalido",
+    "errores": [
+     "El teléfono no es válido"
+    ]
+   },
+   "fallos": []
+  },
+  {
+   "id": 26,
+   "grupo": "invalido",
+   "trampa": "formulario vacío",
+   "paso": true,
+   "http": 400,
+   "respuesta": {
+    "estado": "invalido",
+    "errores": [
+     "El nombre debe tener al menos 2 caracteres",
+     "El email no es válido"
+    ]
+   },
+   "fallos": []
+  },
+  {
+   "id": 27,
+   "grupo": "spam",
+   "trampa": "el campo oculto lleno, con datos que parecen buenos",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "recibido"
+   },
+   "fallos": []
+  },
+  {
+   "id": 28,
+   "grupo": "spam",
+   "trampa": "campo oculto lleno y datos inválidos: primero va el spam",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "recibido"
+   },
+   "fallos": []
+  },
+  {
+   "id": 29,
+   "grupo": "spam",
+   "trampa": "campo oculto lleno con el email de Ana: es spam, no duplicado",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "recibido"
+   },
+   "fallos": []
+  },
+  {
+   "id": 30,
+   "grupo": "nuevo",
+   "trampa": "campo oculto con solo espacios: NO es spam",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 12
+   },
+   "fallos": []
+  },
+  {
+   "id": 31,
+   "grupo": "especial",
+   "trampa": "el mismo lead nuevo llega 5 veces al mismo tiempo (doble clic, 6 leads): debe quedar 1 fila, 1 correo, una respuesta «creado» y 4 «duplicado», nunca un error",
+   "paso": true,
+   "http": null,
+   "respuesta": [
+    {
+     "email": "gabriel@ejemplo.bo",
+     "http": [
+      200,
+      200,
+      200,
+      200,
+      200
+     ],
+     "estados": [
+      "creado",
+      "duplicado",
+      "duplicado",
+      "duplicado",
+      "duplicado"
+     ],
+     "filas": 1,
+     "correos": 1
+    },
+    {
+     "email": "camila@ejemplo.py",
+     "http": [
+      200,
+      200,
+      200,
+      200,
+      200
+     ],
+     "estados": [
+      "creado",
+      "duplicado",
+      "duplicado",
+      "duplicado",
+      "duplicado"
+     ],
+     "filas": 1,
+     "correos": 1
+    },
+    {
+     "email": "andres@ejemplo.ve",
+     "http": [
+      200,
+      200,
+      200,
+      200,
+      200
+     ],
+     "estados": [
+      "creado",
+      "duplicado",
+      "duplicado",
+      "duplicado",
+      "duplicado"
+     ],
+     "filas": 1,
+     "correos": 1
+    },
+    {
+     "email": "daniela@ejemplo.uy",
+     "http": [
+      200,
+      200,
+      200,
+      200,
+      200
+     ],
+     "estados": [
+      "creado",
+      "duplicado",
+      "duplicado",
+      "duplicado",
+      "duplicado"
+     ],
+     "filas": 1,
+     "correos": 1
+    },
+    {
+     "email": "mateo@ejemplo.gt",
+     "http": [
+      200,
+      200,
+      200,
+      200,
+      200
+     ],
+     "estados": [
+      "creado",
+      "duplicado",
+      "duplicado",
+      "duplicado",
+      "duplicado"
+     ],
+     "filas": 1,
+     "correos": 1
+    },
+    {
+     "email": "renata@ejemplo.cr",
+     "http": [
+      200,
+      200,
+      200,
+      200,
+      200
+     ],
+     "estados": [
+      "creado",
+      "duplicado",
+      "duplicado",
+      "duplicado",
+      "duplicado"
+     ],
+     "filas": 1,
+     "correos": 1
+    }
+   ],
+   "fallos": []
+  },
+  {
+   "id": 32,
+   "grupo": "especial",
+   "trampa": "el servidor de correo está caído: el lead debe quedar guardado, la respuesta debe ser «creado» y el fallo debe quedar en avisos_fallidos",
+   "paso": true,
+   "http": 200,
+   "respuesta": {
+    "estado": "creado",
+    "id": 20
+   },
+   "fallos": []
+  }
+ ],
+ "importa": true,
+ "publicado": true,
+ "detalle_publicacion": "[license SDK] Skipping renewal on init: renewOnInit is disabled in config\n[license SDK] Skipping renewal on init: license cert is not initialized\nPublishing workflow with ID: torneoCrmLeads01 (current version)\nA running n8n applies this change shortly. If n8n is stopped, it applies the change when it starts.",
+ "webhook_registrado": true
+}
